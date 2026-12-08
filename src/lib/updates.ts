@@ -2,7 +2,7 @@
 // Não atualiza nada sozinho; só avisa e mostra o que mudou.
 
 /** Versão instalada. Mude junto com a "version" do package.json a cada versão publicada no GitHub. */
-export const APP_VERSION = "1.4.0";
+export const APP_VERSION = "1.5.0";
 export const UPDATE_REPO = "Emerson-Cicigliano/pre-analise-gmn";
 
 export type LatestRelease = { version: string; name: string; notes: string; url: string; publishedAt: string };
