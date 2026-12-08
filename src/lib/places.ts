@@ -189,7 +189,8 @@ function dfsDetails(item: Raw): PlaceDetails {
     reviews: [],
     hasPaymentOptions: has(/pay|pagamento|credit|debit|nfc|cash|pix/),
     hasAccessibility: has(/accessib|acessib|wheelchair/),
-    hasParking: has(/parking|estacionamento/),
+    // "accessibility:has_wheelchair_accessible_parking" é acessibilidade, não estacionamento.
+    hasParking: attrs.some((a) => /parking|estacionamento/.test(a) && !a.startsWith("accessibility:")),
   };
 }
 
