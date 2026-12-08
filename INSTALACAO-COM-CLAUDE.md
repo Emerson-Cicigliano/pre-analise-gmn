@@ -8,8 +8,8 @@ e explica cada passo. Com ele, você só cria as contas e cola as chaves; o rest
 ## O que você precisa
 
 - Uma assinatura do Claude (Pro ou Max) em https://claude.ai.
-- As contas dos serviços: **Google Cloud** (obrigatória), **Cloudflare** (gratuita), **DataForSEO** e **Anthropic**
-  (opcionais, recomendadas). O Claude te guia na criação de cada uma, e o [INSTALACAO.md](INSTALACAO.md) tem os
+- As contas dos serviços: **DataForSEO** (obrigatória), **Cloudflare** (gratuita), **Anthropic** (opcional,
+  recomendada) e **Google Cloud** (opcional; não precisa). O Claude te guia na criação de cada uma, e o [INSTALACAO.md](INSTALACAO.md) tem os
   links e o passo a passo.
 
 ## Passo 1: instalar o Claude (aplicativo)

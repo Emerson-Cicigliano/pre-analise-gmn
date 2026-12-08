@@ -8,12 +8,17 @@ import type { AgencySettings } from "@/lib/types";
 type Status = { places: boolean; dataforseo: boolean; claude: boolean };
 
 const INTEGRATIONS: { key: keyof Status; name: string; env: string; what: string }[] = [
-  { key: "places", name: "Google Places API", env: "GOOGLE_PLACES_API_KEY", what: "Busca, ficha, concorrentes e grade aproximada." },
   {
     key: "dataforseo",
-    name: "DataForSEO",
+    name: "DataForSEO (principal)",
     env: "DATAFORSEO_LOGIN e DATAFORSEO_PASSWORD",
-    what: "Ranking real do Maps na grade, todas as avaliações com respostas e categorias secundárias.",
+    what: "Busca, ficha, concorrentes, ranking real do Maps na grade, todas as avaliações com respostas e categorias secundárias.",
+  },
+  {
+    key: "places",
+    name: "Google Places API (opcional)",
+    env: "GOOGLE_PLACES_API_KEY",
+    what: "Se configurada, é usada primeiro na busca e na ficha (cota grátis do Google), com a DataForSEO de reserva.",
   },
   { key: "claude", name: "Claude (IA)", env: "ANTHROPIC_API_KEY", what: "Análise das avaliações e respostas sugeridas." },
 ];
