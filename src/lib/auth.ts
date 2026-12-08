@@ -44,8 +44,12 @@ async function validSession(value: string | undefined): Promise<boolean> {
 
 /** Para páginas (componentes de servidor). */
 export async function isLoggedIn(): Promise<boolean> {
+  // Lê o cookie antes de tudo, mesmo sem senha: assim o Next.js sempre trata as páginas como dinâmicas.
+  // Se o build rodar sem APP_SENHA (ex.: sem .env.local), as páginas virariam estáticas e dariam erro 500
+  // (DYNAMIC_SERVER_USAGE) quando a senha existe na Cloudflare.
+  const jar = await cookies();
   if (!authEnabled()) return true;
-  return validSession((await cookies()).get(SESSION_COOKIE)?.value);
+  return validSession(jar.get(SESSION_COOKIE)?.value);
 }
 
 /** Para rotas de API: devolve a resposta 401 quando não há sessão válida. */
