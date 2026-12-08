@@ -20,6 +20,8 @@ export type Review = {
 };
 
 export type PlaceDetails = PlaceSummary & {
+  /** De onde veio a ficha. Na DataForSEO ela não traz avaliações (reviews fica vazio). */
+  source?: "places" | "dataforseo";
   website: string | null;
   phone: string | null;
   hours: string[];

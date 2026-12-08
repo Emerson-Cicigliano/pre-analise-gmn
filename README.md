@@ -12,7 +12,7 @@ Para ser avisado das versões novas: **Watch → Custom → Releases → Apply**
 - **Sozinho, passo a passo:** [INSTALACAO.md](INSTALACAO.md)
 - **Com a ajuda do Claude Code:** [INSTALACAO-COM-CLAUDE.md](INSTALACAO-COM-CLAUDE.md)
 
-Em resumo: crie as contas (Google Cloud, Cloudflare e, se quiser, DataForSEO e Anthropic), depois rode
+Em resumo: crie as contas (DataForSEO, Cloudflare e, se quiser, Anthropic e Google Cloud), depois rode
 `npm run instalar` dentro da pasta. O portal fica online na sua conta Cloudflare, com a sua senha.
 
 ## O que o portal faz
@@ -32,10 +32,10 @@ Em resumo: crie as contas (Google Cloud, Cloudflare e, se quiser, DataForSEO e A
 
 | Serviço | Obrigatório? | O que libera |
 |---|---|---|
-| Google Places API (New) | Sim | Busca, ficha, concorrentes, grade aproximada |
+| DataForSEO | Sim | Busca, ficha, concorrentes, ranking real no Maps, todas as avaliações, postagens, volume de busca, fila de respostas |
 | Cloudflare (Workers + D1) | Sim (gratuito) | Hospedagem, banco de dados, senha de acesso |
-| DataForSEO | Não, recomendado | Ranking real no Maps, todas as avaliações, postagens, volume de busca, fila de respostas |
 | Anthropic (Claude) | Não, recomendado | Análise das avaliações e respostas com IA |
+| Google Places API (New) | Não | Busca e ficha pela cota gratuita do Google, com a DataForSEO de reserva. Exige conta no Google Cloud |
 
 O status de cada integração aparece em **Configurações** no portal.
 
@@ -54,7 +54,7 @@ O status de cada integração aparece em **Configurações** no portal.
   pelo dono). Eles ficam como **verificação manual** na análise.
 - A publicação automática das respostas no Google depende de o Google aprovar o seu acesso à Business Profile API
   (veja o final do [INSTALACAO.md](INSTALACAO.md)). Até lá, a fila funciona com copiar e colar.
-- Sem a DataForSEO, a grade de posição é uma aproximação feita com a Places API.
+- Quem usa só a Places API (sem DataForSEO) tem a grade de posição aproximada e só as 5 avaliações que o Google libera.
 
 ## Licença
 

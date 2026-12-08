@@ -110,10 +110,12 @@ run(`npx wrangler d1 execute ${name} --local --file schema.sql`);
 step(5, "Chaves das integrações");
 console.log("Cole cada chave e aperte Enter. Em branco = mantém a atual (entre colchetes) ou pula as opcionais.\n");
 const env = readEnv();
-env.GOOGLE_PLACES_API_KEY = await ask("Chave da Google Places API (obrigatória)", env.GOOGLE_PLACES_API_KEY ?? "");
-if (!env.GOOGLE_PLACES_API_KEY) fail("A chave da Google Places API é obrigatória. Veja o passo 2 do INSTALACAO.md.");
-env.DATAFORSEO_LOGIN = await ask("Login da API DataForSEO (opcional)", env.DATAFORSEO_LOGIN ?? "");
+env.DATAFORSEO_LOGIN = await ask("Login da API DataForSEO", env.DATAFORSEO_LOGIN ?? "");
 env.DATAFORSEO_PASSWORD = env.DATAFORSEO_LOGIN ? await ask("Senha da API DataForSEO", env.DATAFORSEO_PASSWORD ?? "") : "";
+env.GOOGLE_PLACES_API_KEY = await ask("Chave da Google Places API (opcional)", env.GOOGLE_PLACES_API_KEY ?? "");
+if (!(env.DATAFORSEO_LOGIN && env.DATAFORSEO_PASSWORD) && !env.GOOGLE_PLACES_API_KEY) {
+  fail("Preencha o login e a senha da DataForSEO (ou a chave da Google Places API). Veja o passo 3 do INSTALACAO.md.");
+}
 env.ANTHROPIC_API_KEY = await ask("Chave da Anthropic / Claude (opcional)", env.ANTHROPIC_API_KEY ?? "");
 env.APP_SENHA = await ask("Senha de acesso ao portal", env.APP_SENHA || randomBytes(9).toString("base64url"));
 

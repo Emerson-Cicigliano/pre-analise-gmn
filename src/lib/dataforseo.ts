@@ -86,6 +86,22 @@ export function mapsSearch(keyword: string, lat: number, lng: number, zoom = 15,
   });
 }
 
+/** Resultado do Google Maps com os dados que a busca e a lista de concorrentes usam. */
+export function mapsSearchRaw(
+  keyword: string,
+  where: { coordinate: string } | { country: true },
+  depth = 20,
+): Promise<Raw[]> {
+  const loc = "coordinate" in where ? { location_coordinate: where.coordinate } : { location_code: BRAZIL };
+  return cached(`mapsraw:${keyword}:${JSON.stringify(loc)}:${depth}`, async () => {
+    const task = await call("/serp/google/maps/live/advanced", [
+      { keyword, ...loc, language_code: "pt", device: "mobile", depth },
+    ]);
+    if (task.status_code !== 20000) taskError(task);
+    return ((task.result?.[0]?.items ?? []) as Raw[]).filter((i) => i.type === "maps_search");
+  });
+}
+
 // ---------- Informações completas do perfil ----------
 
 export type BusinessInfo = {
@@ -107,13 +123,22 @@ function nonEmpty(v: unknown): boolean {
   return typeof v === "string" ? v.trim().length > 0 : false;
 }
 
-export function businessInfo(placeId: string): Promise<BusinessInfo> {
-  return cached(`info:${placeId}`, async () => {
+/** Ficha crua do perfil. Compartilhada entre businessInfo e a ficha completa (uma consulta só). */
+export function businessInfoRaw(placeId: string): Promise<Raw> {
+  return cached(`inforaw:${placeId}`, async () => {
     const task = await call("/business_data/google/my_business_info/live", [
       { keyword: `place_id:${placeId}`, location_code: BRAZIL, language_code: "pt" },
     ]);
     if (task.status_code !== 20000) taskError(task);
-    const item: Raw = task.result?.[0]?.items?.[0] ?? {};
+    const item: Raw | undefined = task.result?.[0]?.items?.[0];
+    if (!item) throw new AppError("Perfil não encontrado na DataForSEO.", 404);
+    return item;
+  });
+}
+
+export function businessInfo(placeId: string): Promise<BusinessInfo> {
+  return cached(`info:${placeId}`, async () => {
+    const item = await businessInfoRaw(placeId);
     const topics: Raw = item.place_topics ?? {};
     return {
       category: item.category ?? null,

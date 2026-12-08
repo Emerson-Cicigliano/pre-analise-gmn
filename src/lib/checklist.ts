@@ -15,7 +15,7 @@ function looksKeywordStuffed(name: string): boolean {
 }
 
 /**
- * Pontuação de saúde da ficha (0–100) usando só dados públicos da Places API.
+ * Pontuação de saúde da ficha (0–100) usando só dados públicos (DataForSEO ou Places API).
  * Os pesos refletem os fatores que mais pesam no ranqueamento local: completude,
  * avaliações (volume, nota e recência) e fotos.
  */
@@ -203,15 +203,18 @@ export function buildChecklist(p: PlaceDetails, now = Date.now()): CheckItem[] {
     .filter((t) => !Number.isNaN(t));
   const newest = times.length ? Math.max(...times) : null;
   const days = newest === null ? null : Math.floor((now - newest) / DAY_MS);
+  // A ficha da DataForSEO não traz avaliações: sem datas, não dá para afirmar que faltam avaliações recentes.
+  const unverified = days === null && p.source === "dataforseo" && p.userRatingCount > 0;
   items.push(
     item({
       id: "recencia",
       label: "Avaliações - Avaliações Recentes",
       max: 8,
-      ratio: days === null ? 0 : days <= 30 ? 1 : days <= 90 ? 0.5 : 0.15,
+      ratio: unverified ? 0.5 : days === null ? 0 : days <= 30 ? 1 : days <= 90 ? 0.5 : 0.15,
       why: "O Google valoriza um fluxo constante de avaliações novas.",
-      detail:
-        days === null
+      detail: unverified
+        ? "A data da avaliação mais recente não vem na ficha; confira na seção de avaliações abaixo."
+        : days === null
           ? "Não foi possível identificar a data da avaliação mais recente."
           : days <= 30
             ? `O negócio recebe avaliações com frequência. Última avaliação: há ${days} dia(s).`

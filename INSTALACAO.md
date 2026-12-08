@@ -15,13 +15,14 @@ Tempo estimado: **de 30 a 60 minutos**, a maior parte criando as contas.
 |---|---|---|
 | Computador com Windows, Mac ou Linux | Rodar a instalação (depois o portal fica online) | — |
 | **Node.js** | Programa que roda o instalador | Gratuito |
-| Conta **Google Cloud** (com cartão) | Busca de empresas, fichas e mapa | Cota gratuita mensal; depois, por uso |
+| Conta **DataForSEO** | Busca de empresas, fichas, ranking real no mapa, avaliações, postagens | Pré-pago, por uso |
 | Conta **Cloudflare** | Hospedagem do portal e banco de dados | Gratuito |
-| Conta **DataForSEO** *(opcional, recomendada)* | Ranking real no mapa, todas as avaliações, postagens | Pré-pago, por uso |
 | Conta **Anthropic** *(opcional, recomendada)* | IA: análise de avaliações e respostas | Pré-pago, por uso |
+| Conta **Google Cloud** *(opcional)* | Busca e fichas pela cota gratuita do Google | Cartão obrigatório; no Brasil pode pedir pré-pagamento |
 
-Sem a DataForSEO e sem a Anthropic o portal funciona, mas com menos recursos. Dá para adicioná-las depois rodando o
-instalador de novo.
+**Não precisa de conta no Google Cloud.** A DataForSEO faz a busca e a ficha sozinha. A chave do Google é opcional:
+se você já tem, o portal usa a cota gratuita do Google primeiro e a DataForSEO de reserva.
+Sem a Anthropic o portal funciona, mas sem a IA. Dá para adicionar depois rodando o instalador de novo.
 
 ---
 
@@ -46,7 +47,20 @@ receber atualizações; veja o passo 9.)*
 **Quer ser avisado das versões novas?** Com uma conta gratuita no GitHub, abra a página do projeto e clique em
 **Watch → Custom → Releases → Apply**. A cada versão nova chega um e-mail.
 
-## Passo 3: chave do Google (obrigatória)
+## Passo 3: DataForSEO
+
+1. Crie a conta em https://app.dataforseo.com/register. Quando perguntar o tipo de conta, escolha a que se aplica a
+   você (pessoal ou empresa).
+2. Confirme o e-mail e, se pedirem, a verificação da conta.
+3. Adicione créditos em https://app.dataforseo.com/ (menu **Billing** / **Add funds**).
+4. Pegue o **login e a senha da API** em https://app.dataforseo.com/api-access.
+   Atenção: é a senha da API mostrada nessa página, **não** a senha com que você entra no site.
+
+## Passo 4: chave do Google (opcional)
+
+Pule este passo se não quiser abrir conta no Google Cloud. Ele só vale a pena para quem faz muitas análises por mês
+e quer aproveitar a cota gratuita do Google. Para contas novas no Brasil, o Google pode exigir um pré-pagamento
+(R$ 200, que vira crédito de uso).
 
 1. Acesse https://console.cloud.google.com/ e entre com sua conta Google.
 2. No topo, clique no seletor de projeto → **Novo projeto** → dê um nome (ex.: "Pre-analise GMN") → **Criar**.
@@ -59,15 +73,6 @@ receber atualizações; veja o passo 9.)*
 7. **Copie a chave** (começa com `AIza...`) e guarde. Você vai colar no instalador.
 8. Recomendado: crie um alerta de orçamento em https://console.cloud.google.com/billing/budgets para ser avisado
    se o gasto passar de um valor (ex.: R$ 50).
-
-## Passo 4: DataForSEO (opcional, recomendada)
-
-1. Crie a conta em https://app.dataforseo.com/register. Quando perguntar o tipo de conta, escolha a que se aplica a
-   você (pessoal ou empresa).
-2. Confirme o e-mail e, se pedirem, a verificação da conta.
-3. Adicione créditos em https://app.dataforseo.com/ (menu **Billing** / **Add funds**).
-4. Pegue o **login e a senha da API** em https://app.dataforseo.com/api-access.
-   Atenção: é a senha da API mostrada nessa página, **não** a senha com que você entra no site.
 
 ## Passo 5: Anthropic / Claude (opcional, recomendada)
 
@@ -151,7 +156,8 @@ Para usar um endereço como `portal.suaempresa.com.br`:
 | `Can't resolve '@vercel/turbopack-next/internal/font/google/font'` | Apague a pasta `.next` e rode o comando de novo |
 | `EPERM` ao publicar | Feche o `npm run dev` que estiver aberto e rode `npm run deploy` de novo |
 | Integração aparece como "Não configurada" | Rode `npm run instalar` e cole a chave que faltou |
-| `PERMISSION_DENIED` do Google | Confira se o faturamento está ativo e se a **Places API (New)** foi ativada (passo 3) |
+| `PERMISSION_DENIED` do Google | Confira se o faturamento está ativo e se a **Places API (New)** foi ativada (passo 4). Com a DataForSEO configurada, o portal continua funcionando por ela |
+| "Nenhuma fonte de dados configurada" | Preencha o login e a senha da DataForSEO (passo 3) e rode `npm run instalar` de novo |
 | DataForSEO pede "verify your account" | Conclua a verificação da conta no site da DataForSEO |
 
 ## Segurança
